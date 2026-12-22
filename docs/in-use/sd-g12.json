@@ -48,10 +48,10 @@
       "note": "Our copy prints no edition; its inferred year, 2009, fits."
     },
     "islamic-studies": {
-      "verdict": "unconfirmed",
+      "verdict": "conflict",
       "source": "دليل امتحان الشهادة الثانوية 2027، ص 1",
-      "statement": "كتاب التربية الإسلامية للصف الثالث الثانوي - الطبعة المنقحة - 2018م",
-      "note": "Our imprint says 2008. The guide's units are the units of our copy, and the copies found online are all the 2008 one. The 2018 printing has not been seen."
+      "statement": "كتاب التربية الإسلامية للصف الثالث الثانوي - الطبعة المنقحة - 2018م (كل الكتاب المقرر ) والمقرر من خصائص الأمة الإسلامية - الإنسانية - الوسطية - الغلو ) فقط",
+      "note": "Our imprint says 2008. The guide examines «الغلو» as one of the traits of the Umma; our book has no such lesson (one passing mention, in a hadith commentary). The copies on almualm and mktba.sd are the 2008 one too."
     },
     "christian-education": {
       "verdict": "conflict",

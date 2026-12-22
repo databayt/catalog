@@ -89,6 +89,19 @@ export function unreadableProblem(
   return null
 }
 
+type Verification = NonNullable<Structure["verification"]>
+
+/** Why an outside authority overrules the book, or null. Only a conflict does: silence never blocks. */
+export function inUseProblem(v: Pick<Verification, "inUse">): string | null {
+  if (v.inUse?.verdict !== "conflict") return null
+  return `${v.inUse.source} prescribes another book — ${v.inUse.note ?? v.inUse.statement}`
+}
+
+/** The in-use verdict a re-verified book keeps: the same PDF keeps it, a new PDF has to earn its own. */
+export function keptInUse(prior: Verification | undefined, pdfSha256: string) {
+  return prior?.pdfSha256 === pdfSha256 ? prior.inUse : undefined
+}
+
 export type Report = {
   id: string
   curriculum: string
@@ -140,8 +153,7 @@ export function inspect(cur: string, grade: string, subject: string): Report {
     )
   else if (pageRenders !== v.pages)
     reasons.push(`book: verification.pages ${v.pages} but ${pageRenders} page renders are locked`)
-  else if (v.inUse?.verdict === "conflict")
-    reasons.push(`book: ${v.inUse.source} prescribes another book — ${v.inUse.note ?? v.inUse.statement}`)
+  else if (inUseProblem(v)) reasons.push(`book: ${inUseProblem(v)}`)
   else if (v.recheckAfter && v.recheckAfter <= today())
     reasons.push(`book: recheckAfter ${v.recheckAfter} has passed`)
   else gates.book = true

@@ -22,6 +22,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { dirname, join } from "node:path"
 
 import { InUse, Structure } from "../schema/index.ts"
+import { keptInUse } from "./lib/gate.ts"
 import { REPO } from "./lib/tree.ts"
 
 const [cmd, ...rest] = process.argv.slice(2)
@@ -169,9 +170,7 @@ if (cmd === "apply") {
     }
     const path = join(REPO, cur, grade, subject, "structure.json")
     const raw = read<Record<string, unknown>>(path)
-    // The same PDF keeps its in-use verdict; a new PDF has to earn its own.
-    const prior = raw.verification as Structure["verification"]
-    const inUse = prior?.pdfSha256 === v.pdfSha256 ? prior.inUse : undefined
+    const inUse = keptInUse(raw.verification as Structure["verification"], v.pdfSha256)
     const verification = {
       book: v.book,
       ...(v.edition ? { edition: v.edition } : {}),

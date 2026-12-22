@@ -4,7 +4,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { unreadableProblem } from "./lib/gate.ts"
+import { inUseProblem, keptInUse, unreadableProblem } from "./lib/gate.ts"
 
 const marked = () => "- [غير مقروء]"
 
@@ -32,4 +32,34 @@ test("over the share a person reviews first, and the review date lets it through
   const unreadablePages = "[1, 2, 3, 4, 5, 6]"
   assert.match(unreadableProblem({ unreadablePages }, 100, marked)!, /a person reviews/)
   assert.equal(unreadableProblem({ unreadablePages, unreadableReviewed: "2026-12-22" }, 100, marked), null)
+})
+
+const guide = (verdict: "confirmed" | "unconfirmed" | "conflict") => ({
+  verdict,
+  basis: "exam-guide" as const,
+  source: "the guide, p. 6",
+  statement: "the 2017 book",
+  checkedOn: "2026-12-22",
+})
+
+test("only a conflict overrules a book; silence and doubt do not", () => {
+  assert.match(inUseProblem({ inUse: guide("conflict") })!, /p\. 6 prescribes another book/)
+  assert.equal(inUseProblem({ inUse: guide("unconfirmed") }), null)
+  assert.equal(inUseProblem({ inUse: guide("confirmed") }), null)
+  assert.equal(inUseProblem({}), null)
+})
+
+test("a re-verified book keeps the verdict only while its PDF is the same", () => {
+  const prior = {
+    book: "verified" as const,
+    editionBasis: "printed" as const,
+    evidence: "imprint p2",
+    pdfSha256: "a".repeat(64),
+    pages: 10,
+    verifiedOn: "2026-10-25",
+    inUse: guide("conflict"),
+  }
+  assert.equal(keptInUse(prior, "a".repeat(64))?.verdict, "conflict")
+  assert.equal(keptInUse(prior, "b".repeat(64)), undefined)
+  assert.equal(keptInUse(undefined, "a".repeat(64)), undefined)
 })

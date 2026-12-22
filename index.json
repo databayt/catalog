@@ -10633,9 +10633,9 @@
         "pagesMd": 180
        },
        "gates": {
-        "book": true,
-        "structure": true,
-        "twin": true,
+        "book": false,
+        "structure": false,
+        "twin": false,
         "assessment": false
        }
       },
