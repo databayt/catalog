@@ -55,6 +55,12 @@ export function linkProblem(c: Pick<Candidate, "kind">, url: string): string | n
   return null
 }
 
+/** What a status says about a link: gone for good, or only refused or down today (a block proves nothing). */
+export const isGone = (status: number, video: boolean): boolean => status === 404 || status === 410 || (video && status === 400)
+
+/** A weekly run that finds this many links gone at once has met a block or an outage, not dead links. */
+export const suspicious = (gone: number, total: number): boolean => gone > 3 && gone > total * 0.2
+
 /** At most this many of a kind, so a lesson offers a choice and not a search page. */
 export const LIMIT: Record<Candidate["kind"], number> = { video: 3, article: 2, audio: 1, book: 1 }
 

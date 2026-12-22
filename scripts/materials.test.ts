@@ -4,7 +4,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { type Candidate, canonical, select } from "./lib/materials.ts"
+import { type Candidate, canonical, isGone, select, suspicious } from "./lib/materials.ts"
 
 const c = (url: string, kind: Candidate["kind"] = "video"): Candidate => ({ kind, url, title: "t", source: "s", lang: "ar", why: "w" })
 const V = "https://www.youtube.com/watch?v=V2PxhB9Q0Uc"
@@ -29,4 +29,12 @@ test("barred hosts, playlists, closed books and repeats are dropped, in every sp
 test("a lesson offers a choice, not a search page", () => {
   const ids = ["aaaaaaaaaaa", "bbbbbbbbbbb", "ccccccccccc", "ddddddddddd"]
   assert.equal(select(ids.map((i) => c(`https://youtu.be/${i}`))).kept.length, 3)
+})
+test("a block or an outage never counts as a dead link", () => {
+  for (const s of [401, 403, 429, 500, 503]) assert.equal(isGone(s, true), false, String(s))
+  assert.equal(isGone(400, true), true, "YouTube answers 400 for a video that does not exist")
+  assert.equal(isGone(400, false), false)
+  assert.equal(isGone(404, false), true)
+  assert.equal(suspicious(2, 5), false)
+  assert.equal(suspicious(40, 100), true)
 })

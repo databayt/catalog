@@ -92,6 +92,9 @@ const books = gateReports({ curricula, grade })
       waiting.push({ kind: "edition", id: r.id, text: inUse.note ?? inUse.statement })
     else if (!r.gates.book && facts.pdf) waiting.push({ kind: "book", id: r.id, text: r.reasons[0] ?? "" })
     if (blocked) waiting.push({ kind: "pages", id: r.id, text: blocked.reason })
+    // Its lesson packs and free links are set aside apart from its text (`loop.sh`, study).
+    const study = json<Ledger>(join(REPO, ".work", "ledger", `${r.id}-study.json`))?.blocked
+    if (study) waiting.push({ kind: "pages", id: r.id, text: study.reason })
     const unreadable = list(fm.unreadablePages)
     if (twin && facts.lessonsCut < facts.lessons)
       for (const p of cutLessons(readFileSync(join(dir, "textbook.md"), "utf8"), s).problems)

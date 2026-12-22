@@ -17,7 +17,7 @@ import { join } from "node:path"
 
 import { Material, type Materials, type Structure } from "../schema/index.ts"
 import { gateReports } from "./lib/gate.ts"
-import { type Candidate, select, youtubeId } from "./lib/materials.ts"
+import { type Candidate, isGone, select, suspicious, youtubeId } from "./lib/materials.ts"
 import { packProblem } from "./lib/study.ts"
 import { REPO } from "./lib/tree.ts"
 
@@ -61,12 +61,12 @@ async function probe(url: string): Promise<{ alive: boolean | null; title?: stri
   try {
     const r = await fetch(ask, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "catalog-link-check" } })
     if (yt) {
-      if (!r.ok) return { alive: [400, 401, 403, 404].includes(r.status) ? false : null } // removed, private, or not embeddable
+      if (!r.ok) return { alive: isGone(r.status, true) ? false : null } // 401 and 403: private, or a block
       const o = (await r.json()) as { title?: string; author_name?: string }
       return { alive: true, title: o.title, source: o.author_name }
     }
     await r.body?.cancel()
-    return { alive: r.ok ? true : r.status === 404 || r.status === 410 ? false : null }
+    return { alive: r.ok ? true : isGone(r.status, false) ? false : null }
   } catch {
     return { alive: null }
   }
@@ -174,6 +174,7 @@ async function recheck() {
       readdirSync(join(dir, c)).filter((l) => /^l\d+$/.test(l)).map((l) => join(dir, c, l, "materials.json")).filter(existsSync)
     )
   })
+  const edits: (() => void)[] = []
   let gone = 0
   let silent = 0
   let total = 0
@@ -185,8 +186,10 @@ async function recheck() {
     const dead = doc.materials.filter((_, i) => seen[i]!.alive === false)
     gone += dead.length
     for (const m of dead) console.log(`✗ ${m.id} ${m.url}`)
-    if (apply && dead.length) write(f, { ...doc, materials: doc.materials.filter((m) => !dead.includes(m)) })
+    if (dead.length) edits.push(() => write(f, { ...doc, materials: doc.materials.filter((m) => !dead.includes(m)) }))
   }
+  if (apply && suspicious(gone, total)) die(`${gone} of ${total} links look gone at once: nothing removed, a person looks first`)
+  if (apply) for (const e of edits) e()
   console.log(`${total} links · ${gone} gone${apply ? " and removed" : ""} · ${silent} did not answer this time`)
 }
 
