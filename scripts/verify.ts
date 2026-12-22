@@ -12,6 +12,7 @@
  *   pnpm verify plan sd g12                  worksheet -> .work/verify/<cur>-<grade>.json
  *   pnpm verify sources .work/verify/sd-g12.json [--apply]   HEAD each comparedWith url
  *   pnpm verify apply   .work/verify/sd-g12.json [--apply]   write the verification blocks
+ *   pnpm verify in-use  docs/in-use/sd-g12.json   [--apply]   record which books are in use
  *
  * The worksheet is scratch (`.work/` is gitignored). `structure.json` is the record.
  * Method and provenance: `docs/verification.md`.
@@ -20,7 +21,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 
-import { Structure } from "../schema/index.ts"
+import { InUse, Structure } from "../schema/index.ts"
 import { REPO } from "./lib/tree.ts"
 
 const [cmd, ...rest] = process.argv.slice(2)
@@ -168,6 +169,9 @@ if (cmd === "apply") {
     }
     const path = join(REPO, cur, grade, subject, "structure.json")
     const raw = read<Record<string, unknown>>(path)
+    // The same PDF keeps its in-use verdict; a new PDF has to earn its own.
+    const prior = raw.verification as Structure["verification"]
+    const inUse = prior?.pdfSha256 === v.pdfSha256 ? prior.inUse : undefined
     const verification = {
       book: v.book,
       ...(v.edition ? { edition: v.edition } : {}),
@@ -185,6 +189,7 @@ if (cmd === "apply") {
             })),
           }
         : {}),
+      ...(inUse ? { inUse } : {}),
       verifiedOn: sheet.verifiedOn,
       ...(sheet.recheckAfter ? { recheckAfter: sheet.recheckAfter } : {}),
       ...(v.note ? { note: v.note } : {}),
@@ -220,7 +225,35 @@ if (cmd === "apply") {
   if (skipped.length) console.log(`skipped: ${skipped.join(", ")}`)
 }
 
-if (!["plan", "sources", "apply"].includes(cmd ?? "")) {
-  console.error("usage: pnpm verify plan <cur> <grade> | sources <sheet> | apply <sheet>")
+if (cmd === "in-use") {
+  const [file] = args
+  if (!file) throw new Error("usage: pnpm verify in-use <file> [--apply]")
+  type Entry = Omit<InUse, "basis" | "url" | "checkedOn"> & { source: string }
+  const f = read<Pick<InUse, "basis" | "url" | "checkedOn"> & {
+    curriculum: string
+    grade: string
+    subjects: Record<string, Entry>
+  }>(file)
+  for (const [subject, entry] of Object.entries(f.subjects)) {
+    const path = join(REPO, f.curriculum, f.grade, subject, "structure.json")
+    const raw = read<Structure>(path)
+    if (!raw.verification) throw new Error(`${subject}: read its imprint first (pnpm verify apply)`)
+    const { verifiedOn, recheckAfter, note, inUse: _was, ...rest } = raw.verification
+    raw.verification = {
+      ...rest,
+      inUse: InUse.parse({ ...entry, basis: f.basis, url: f.url, checkedOn: f.checkedOn }),
+      verifiedOn,
+      ...(recheckAfter ? { recheckAfter } : {}),
+      ...(note ? { note } : {}),
+    }
+    Structure.parse(raw)
+    if (apply) writeFileSync(path, JSON.stringify(raw, null, 2) + "\n")
+    console.log(`  ${entry.verdict.padEnd(12)} ${subject}`)
+  }
+  console.log(apply ? "written" : "dry run, pass --apply")
+}
+
+if (!["plan", "sources", "apply", "in-use"].includes(cmd ?? "")) {
+  console.error("usage: pnpm verify plan <cur> <grade> | sources <sheet> | apply <sheet> | in-use <file>")
   process.exit(2)
 }

@@ -31,6 +31,15 @@
         "identical": true
       }
     ],
+    "inUse": {
+      "verdict": "unconfirmed",
+      "basis": "exam-guide",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 1",
+      "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+      "statement": "كتاب التربية الإسلامية للصف الثالث الثانوي - الطبعة المنقحة - 2018م",
+      "note": "Our imprint says 2008. The guide's units are the units of our copy, and the copies found online are all the 2008 one. The 2018 printing has not been seen.",
+      "checkedOn": "2026-12-22"
+    },
     "verifiedOn": "2026-09-28",
     "recheckAfter": "2027-06-01",
     "note": "Byte-identical to the mdl.edu.sd copy — same file."

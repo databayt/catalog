@@ -1,0 +1,81 @@
+{
+  "curriculum": "sd",
+  "grade": "g12",
+  "basis": "exam-guide",
+  "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+  "checkedOn": "2026-12-22",
+  "subjects": {
+    "biology": {
+      "verdict": "confirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 83",
+      "statement": "كتاب الأحياء للصف الثالث الثانوي 2015م … الطبعة المنقحة 2015م",
+      "note": "The 2025 guide (p. 87) gives the same book 245 pages; our copy ends on printed page 245."
+    },
+    "geography": {
+      "verdict": "confirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 67",
+      "statement": "كتاب الجغرافيا والدراسات البيئية للصف الثالث الثانوي الطبعة المنقحة 2009م + أطلس السودان والعالم المعتمد من المركز",
+      "note": "Same edition line as our imprint. The guide also requires the approved atlas, which we do not hold."
+    },
+    "history": {
+      "verdict": "confirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 76",
+      "statement": "التاريخ للصف الثالث الثانوي الطبعة المنقحة 2009م",
+      "note": "Same edition line as our imprint."
+    },
+    "physics": {
+      "verdict": "confirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 54",
+      "statement": "كتاب الفيزياء للصف الثالث الثانوي الطبعة الثانية المنقحة 2005م",
+      "note": "Same edition and year as our imprint."
+    },
+    "computer-science": {
+      "verdict": "confirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 101",
+      "statement": "علوم الحاسوب للصف الثالث الثانوي، الطبعة الثانية المنقحة 2010م",
+      "note": "Same year as our imprint, which prints «الطبعة المنقحة ٢٠١٠م»."
+    },
+    "islamic-studies-optional": {
+      "verdict": "confirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 117",
+      "statement": "الدراسات الإسلامية للصف الثالث الثانوي؛ الطبعة المنقحة 2009م",
+      "note": "Same edition and year as our imprint."
+    },
+    "home-economics": {
+      "verdict": "confirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 120",
+      "statement": "كتاب العلوم الأسرية للصف الثالث الثانوي طبعة (2009 - 2010م)",
+      "note": "Our copy prints no edition; its inferred year, 2009, fits."
+    },
+    "islamic-studies": {
+      "verdict": "unconfirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 1",
+      "statement": "كتاب التربية الإسلامية للصف الثالث الثانوي - الطبعة المنقحة - 2018م",
+      "note": "Our imprint says 2008. The guide's units are the units of our copy, and the copies found online are all the 2008 one. The 2018 printing has not been seen."
+    },
+    "christian-education": {
+      "verdict": "conflict",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 6",
+      "statement": "كتاب التربية المسيحية للصف الثالث الثانوي طبعة 2017م",
+      "note": "Our imprint says 2009, and the guide lists units our copy lacks, such as «الكنيسة والمجامع المسكونية»."
+    },
+    "engineering": {
+      "verdict": "unconfirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 108",
+      "statement": "كتاب العلوم الهندسية للصف الثالث الثانوي الطبعة المنقحة",
+      "note": "No year named."
+    },
+    "math": {
+      "verdict": "unconfirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 33",
+      "statement": "الرياضيات الأساسية الصف الثالث مرحلة التعليم الثانوي",
+      "note": "No edition named."
+    },
+    "art": {
+      "verdict": "unconfirmed",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 113",
+      "statement": "كتاب الفنون والتصميم للصف الثالث الثانوي",
+      "note": "No edition named."
+    }
+  }
+}

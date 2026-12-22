@@ -8,6 +8,7 @@
  *   pnpm gate sd --grade g12           one grade
  *   pnpm gate --enforce all            enforce every gate (exit 1 on any violation)
  *   pnpm gate --enforce none           report only
+ *   pnpm gate --except <id,id>         known failures with an open issue; reported, never enforced
  *   pnpm gate --json                   machine-readable
  *
  * `--enforce` names the deepest gate that is a hard failure. It rises as the grade
@@ -32,7 +33,10 @@ if (!ENFORCE_LEVELS.includes(enforce)) {
   console.error(`--enforce must be one of ${ENFORCE_LEVELS.join(" | ")}`)
   process.exit(2)
 }
-const curricula = argv.filter((a) => !a.startsWith("--") && a !== grade && a !== enforce)
+const except = (flag("except") ?? "").split(",").filter(Boolean)
+const curricula = argv.filter(
+  (a) => !a.startsWith("--") && a !== grade && a !== enforce && a !== flag("except")
+)
 
 const reports = gateReports({ curricula, grade })
 const enforced: Gate[] =
@@ -41,7 +45,7 @@ const enforced: Gate[] =
     : enforce === "all"
       ? [...GATES]
       : GATES.slice(0, GATES.indexOf(enforce as Gate) + 1)
-const offenders = reports.filter((r) => r.violations.length && enforced.some((g) => !r.gates[g]))
+const offenders = reports.filter((r) => !except.includes(r.id) && r.violations.length && enforced.some((g) => !r.gates[g]))
 
 if (asJson) {
   console.log(JSON.stringify({ enforce, enforced, reports }, null, 1))

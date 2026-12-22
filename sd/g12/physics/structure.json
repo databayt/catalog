@@ -46,6 +46,15 @@
         "identical": false
       }
     ],
+    "inUse": {
+      "verdict": "confirmed",
+      "basis": "exam-guide",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 54",
+      "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+      "statement": "كتاب الفيزياء للصف الثالث الثانوي الطبعة الثانية المنقحة 2005م",
+      "note": "Same edition and year as our imprint.",
+      "checkedOn": "2026-12-22"
+    },
     "verifiedOn": "2026-09-28",
     "recheckAfter": "2027-06-01"
   },

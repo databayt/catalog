@@ -46,6 +46,15 @@
         "identical": false
       }
     ],
+    "inUse": {
+      "verdict": "unconfirmed",
+      "basis": "exam-guide",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 33",
+      "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+      "statement": "الرياضيات الأساسية الصف الثالث مرحلة التعليم الثانوي",
+      "note": "No edition named.",
+      "checkedOn": "2026-12-22"
+    },
     "verifiedOn": "2026-09-28",
     "recheckAfter": "2027-06-01"
   },

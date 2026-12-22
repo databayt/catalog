@@ -147,6 +147,29 @@ export const Source = z.strictObject({
  * bound to the bytes, so replacing the PDF invalidates it. `scripts/gate.ts` reads
  * this; `docs/verification.md` records the method.
  */
+/**
+ * Whether the edition we hold is the one in use this school year, from a source other than the
+ * book itself. The imprint says which edition a scan is; only this says that schools use it.
+ */
+export const InUse = z.strictObject({
+  /**
+   * confirmed    the source names the edition we hold, or its exact length
+   * unconfirmed  the source is silent on the edition, or names one we could not compare with ours
+   * conflict     the source describes a book with other contents: the book gate fails
+   */
+  verdict: z.enum(["confirmed", "unconfirmed", "conflict"]),
+  basis: z.enum(["exam-guide", "school", "app"]),
+  /** Title and page of the source, e.g. "دليل امتحان الشهادة الثانوية 2027، ص 83". */
+  source: z.string().min(1),
+  url: z.url().optional(),
+  /** What the source says, verbatim. */
+  statement: z.string().min(1),
+  /** How the statement compares with our copy. */
+  note: z.string().optional(),
+  checkedOn: IsoDate,
+})
+export type InUse = z.infer<typeof InUse>
+
 export const Verification = z.strictObject({
   /** The gate every later phase reads. */
   book: z.enum(["unverified", "verified", "superseded"]),
@@ -174,6 +197,8 @@ export const Verification = z.strictObject({
       })
     )
     .optional(),
+  /** Absent means nobody has looked, which does not block. Written by `pnpm verify in-use`. */
+  inUse: InUse.optional(),
   verifiedOn: IsoDate,
   /** Sudan's reform cohort reaches g12 in 2027/28 — look again before then. */
   recheckAfter: IsoDate.optional(),

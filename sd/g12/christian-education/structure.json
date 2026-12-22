@@ -31,6 +31,15 @@
         "identical": true
       }
     ],
+    "inUse": {
+      "verdict": "conflict",
+      "basis": "exam-guide",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 6",
+      "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+      "statement": "كتاب التربية المسيحية للصف الثالث الثانوي طبعة 2017م",
+      "note": "Our imprint says 2009, and the guide lists units our copy lacks, such as «الكنيسة والمجامع المسكونية».",
+      "checkedOn": "2026-12-22"
+    },
     "verifiedOn": "2026-09-28",
     "recheckAfter": "2027-06-01",
     "note": "Edition year ٢٠٠٩ and deposit year ٢٠٠٨ disagree as printed. الناشرون and الطابعون are printed with no name after them. Byte-identical to the mdl.edu.sd copy."

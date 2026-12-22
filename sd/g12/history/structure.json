@@ -31,6 +31,15 @@
         "identical": false
       }
     ],
+    "inUse": {
+      "verdict": "confirmed",
+      "basis": "exam-guide",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 76",
+      "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+      "statement": "التاريخ للصف الثالث الثانوي الطبعة المنقحة 2009م",
+      "note": "Same edition line as our imprint.",
+      "checkedOn": "2026-12-22"
+    },
     "verifiedOn": "2026-09-28",
     "recheckAfter": "2027-06-01"
   },

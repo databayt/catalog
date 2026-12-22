@@ -214,6 +214,54 @@
             "additionalProperties": false
           }
         },
+        "inUse": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "confirmed",
+                "unconfirmed",
+                "conflict"
+              ]
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "exam-guide",
+                "school",
+                "app"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "note": {
+              "type": "string"
+            },
+            "checkedOn": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "required": [
+            "verdict",
+            "basis",
+            "source",
+            "statement",
+            "checkedOn"
+          ],
+          "additionalProperties": false
+        },
         "verifiedOn": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"

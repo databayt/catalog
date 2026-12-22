@@ -31,6 +31,15 @@
         "identical": false
       }
     ],
+    "inUse": {
+      "verdict": "confirmed",
+      "basis": "exam-guide",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 120",
+      "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+      "statement": "كتاب العلوم الأسرية للصف الثالث الثانوي طبعة (2009 - 2010م)",
+      "note": "Our copy prints no edition; its inferred year, 2009, fits.",
+      "checkedOn": "2026-12-22"
+    },
     "verifiedOn": "2026-09-28",
     "recheckAfter": "2027-06-01"
   },

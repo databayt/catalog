@@ -22,7 +22,8 @@ jobs:
       # books have been verified. Add a scope here when its `book` gates go green, and
       # raise its `--enforce` to structure, twin, then all as each phase completes.
       - run: pnpm gate --enforce none
-      - run: pnpm gate sd --grade g12 --enforce book
+      # christian-education: the 2027 exam guide prescribes the 2017 book and we hold 2009 (#4).
+      - run: pnpm gate sd --grade g12 --enforce book --except sd-g12-christian-education
       # The textbook URL contract: every sd g12 subject has a locked textbook.pdf and a
       # textbook.md at its derived key. Offline here; the textbook loop adds --cdn.
       - run: pnpm twins sd --grade g12

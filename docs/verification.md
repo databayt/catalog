@@ -12,7 +12,7 @@ nothing tied it to the PDFs, so replacing a book would have silently kept the cl
 
 ## What "verified" means
 
-Three things, and the first is the only one that decides:
+Four things. The first decides the edition, the last can overrule the book:
 
 1. **The book says so.** Someone read the scan's own imprint page and recorded, verbatim,
    what is printed there — publisher, edition line, hijri and gregorian years, ISBN, legal
@@ -33,6 +33,12 @@ Three things, and the first is the only one that decides:
    entry for that `textbook.pdf`, and `pages` must equal the `pages/*.webp` count. Replace
    the PDF, re-run `pnpm assets lock`, and the book gate fails — along with every gate
    below it. A verdict cannot outlive the file it was about.
+
+4. **It is the book in use.** The imprint says which edition a scan is, not whether schools still
+   use it. `inUse` records what an outside authority says: for grade 12, the yearly exam guide of the
+   National Center for Curricula (`docs/in-use/sd-g12.json`, applied with `pnpm verify in-use`).
+   `conflict`, a book with other contents, fails the book gate. `unconfirmed` and a missing answer do
+   not. A new guide comes out each autumn; read it then.
 
 **A byte difference is not an edition difference.** Most of our grade-12 scans differ in
 size from the library's copy of the same book: different scan, different compression, or a

@@ -140,6 +140,8 @@ export function inspect(cur: string, grade: string, subject: string): Report {
     )
   else if (pageRenders !== v.pages)
     reasons.push(`book: verification.pages ${v.pages} but ${pageRenders} page renders are locked`)
+  else if (v.inUse?.verdict === "conflict")
+    reasons.push(`book: ${v.inUse.source} prescribes another book — ${v.inUse.note ?? v.inUse.statement}`)
   else if (v.recheckAfter && v.recheckAfter <= today())
     reasons.push(`book: recheckAfter ${v.recheckAfter} has passed`)
   else gates.book = true

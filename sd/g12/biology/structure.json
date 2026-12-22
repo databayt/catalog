@@ -39,6 +39,15 @@
     "evidence": "no edition statement, ISBN or legal deposit on p2/p3/p253; p3 names لجنة إعداد الكتاب وتطويره under المركز القومي للمناهج والبحث التربوي. Scan created 2014-10-12, corroborated by docs/history/sd-textbook-audit.md (2026-09-04)",
     "pdfSha256": "ccb35b67a316a58128d7463c7a09282606667fa2db3e84a16674f3b2128097b7",
     "pages": 253,
+    "inUse": {
+      "verdict": "confirmed",
+      "basis": "exam-guide",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 83",
+      "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+      "statement": "كتاب الأحياء للصف الثالث الثانوي 2015م … الطبعة المنقحة 2015م",
+      "note": "The 2025 guide (p. 87) gives the same book 245 pages; our copy ends on printed page 245.",
+      "checkedOn": "2026-12-22"
+    },
     "verifiedOn": "2026-09-28",
     "recheckAfter": "2027-06-01"
   },

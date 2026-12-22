@@ -39,6 +39,15 @@
     "evidence": "imprint p3: «الطبعة المنقحة ٢٠٠٩ م»; no ISBN or legal deposit printed",
     "pdfSha256": "b7908e8d195cecc39e69f354f58a202cbbf2cc9570e806150583d88f077148b2",
     "pages": 230,
+    "inUse": {
+      "verdict": "confirmed",
+      "basis": "exam-guide",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 67",
+      "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+      "statement": "كتاب الجغرافيا والدراسات البيئية للصف الثالث الثانوي الطبعة المنقحة 2009م + أطلس السودان والعالم المعتمد من المركز",
+      "note": "Same edition line as our imprint. The guide also requires the approved atlas, which we do not hold.",
+      "checkedOn": "2026-12-22"
+    },
     "verifiedOn": "2026-09-28",
     "recheckAfter": "2027-06-01"
   },

@@ -46,6 +46,15 @@
         "identical": false
       }
     ],
+    "inUse": {
+      "verdict": "confirmed",
+      "basis": "exam-guide",
+      "source": "دليل امتحان الشهادة الثانوية 2027، ص 101",
+      "url": "https://www.awaidabooks.com/2026/10/ExamsGuide.html",
+      "statement": "علوم الحاسوب للصف الثالث الثانوي، الطبعة الثانية المنقحة 2010م",
+      "note": "Same year as our imprint, which prints «الطبعة المنقحة ٢٠١٠م».",
+      "checkedOn": "2026-12-22"
+    },
     "verifiedOn": "2026-09-28",
     "recheckAfter": "2027-06-01"
   },
