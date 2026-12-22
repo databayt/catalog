@@ -24,6 +24,7 @@
     "publish:cdn": "tsx scripts/publish.ts",
     "schema:json": "tsx scripts/schema-json.ts",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test scripts/*.test.ts",
     "migrate": "tsx scripts/migrate/run.ts",
     "twins": "tsx scripts/twins.ts",
     "sources": "tsx scripts/sources.ts"

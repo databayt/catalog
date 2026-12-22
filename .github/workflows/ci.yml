@@ -16,6 +16,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
+      - run: pnpm test
       - run: pnpm validate
       # The phase gate. Repo-wide it reports; it is ENFORCED only over the scopes whose
       # books have been verified. Add a scope here when its `book` gates go green, and

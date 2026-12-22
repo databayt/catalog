@@ -32,6 +32,10 @@ import { gradeOrder } from "./vocab.ts"
 export const AGREEMENT_FLOOR = 0.9
 /** The headline sample must be a sample, not one page. */
 export const AGREEMENT_SAMPLE_MIN = 12
+/** Above this share of unreadable pages the scan itself is the problem, and a person looks first. */
+export const UNREADABLE_SHARE_MAX = 0.05
+/** What a transcriber writes for ink nobody can read. Never a guess. */
+const UNREADABLE_MARK = /\[(?:غير مقروء|illegible)\]/
 
 export const GATES = ["book", "structure", "twin", "assessment"] as const
 export type Gate = (typeof GATES)[number]
@@ -57,6 +61,32 @@ export function frontMatter(file: string): Record<string, string> {
     if (m) out[m[1]!] = m[2]!.trim().replace(/^"(.*)"$/, "$1")
   }
   return out
+}
+
+/**
+ * Why the declared unreadable pages do not hold up, or null when they do. Unreadable print is
+ * published with its mark (decided 2026-12-22); a dispute between two readings is not, and stays
+ * in `unsettled`. The claim is checked here: each listed page exists and carries the mark.
+ */
+export function unreadableProblem(
+  fm: Record<string, string>,
+  pages: number,
+  readPage: (n: number) => string | null
+): string | null {
+  if (fm.unreadablePages === undefined) return null
+  let list: unknown
+  try {
+    list = JSON.parse(fm.unreadablePages)
+  } catch {
+    list = null
+  }
+  if (!Array.isArray(list) || !list.every((n) => Number.isInteger(n) && n >= 1 && n <= pages))
+    return `unreadablePages is not a list of page numbers (${fm.unreadablePages})`
+  const unmarked = list.filter((n) => !UNREADABLE_MARK.test(readPage(n) ?? ""))
+  if (unmarked.length) return `pages ${unmarked.join(", ")} are listed unreadable but carry no mark`
+  if (new Set(list).size > pages * UNREADABLE_SHARE_MAX && !/^\d{4}-\d{2}-\d{2}$/.test(fm.unreadableReviewed ?? ""))
+    return `${list.length} of ${pages} pages are unreadable, over ${UNREADABLE_SHARE_MAX * 100} % — a person reviews the scan first`
+  return null
 }
 
 export type Report = {
@@ -126,6 +156,10 @@ export function inspect(cur: string, grade: string, subject: string): Report {
   const fm = frontMatter(join(dir, "textbook.md"))
   const agreement = Number(fm.agreement)
   const sample = Number(fm.agreementSample)
+  const unreadable = unreadableProblem(fm, v?.pages ?? 0, (n) => {
+    const file = join(dir, "pages-md", `${n}.md`)
+    return existsSync(file) ? readFileSync(file, "utf8") : null
+  })
   if (!gates.structure) reasons.push("twin: blocked by structure")
   else if (!existsSync(join(dir, "textbook.md"))) reasons.push("twin: no textbook.md")
   else if (fm.extraction !== "vision")
@@ -144,6 +178,7 @@ export function inspect(cur: string, grade: string, subject: string): Report {
     reasons.push(`twin: coverage full but ${fm.verifiedPages ?? "no"} of ${v!.pages} pages witnessed`)
   else if (fm.coverage === "full" && Number(fm.unsettled) !== 0)
     reasons.push(`twin: coverage full but ${fm.unsettled ?? "an unknown number of"} pages unsettled`)
+  else if (unreadable) reasons.push(`twin: ${unreadable}`)
   else gates.twin = true
 
   // ---------------------------------------------------------------- assessment
