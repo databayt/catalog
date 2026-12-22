@@ -6,7 +6,7 @@
  * file in the curriculum folders (at its key), the root index.json at
  * catalog/index.json, and schema/*.schema.json at catalog/schema/. Binaries are `pnpm assets push`'s job.
  *
- * Only changed objects are uploaded (MD5 vs the bucket's ETag), and the
+ * Only changed objects are uploaded (`compareText` in lib/s3.ts), gzipped, and the
  * CloudFront paths that changed are invalidated — collapsed to one wildcard
  * per subject so a big publish stays a handful of invalidation paths.
  * Nothing is deleted unless --prune is passed, and then only text keys the
@@ -16,16 +16,28 @@
  *   pnpm publish:cdn --apply                upload new + changed catalog keys, invalidate
  *   pnpm publish:cdn --apply --overwrite    also replace pre-catalog keys (see CATALOG_EPOCH)
  *   pnpm publish:cdn --apply --prune        also delete catalog-owned text keys the repo no longer has
+ *   pnpm publish:cdn --apply --refresh      also re-store the catalog's own unchanged text that is still
+ *                                           uncompressed; resumable, never touches a pre-catalog key
  *   pnpm publish:cdn --apply sd gb          limit to some curricula
  */
 
 import { DeleteObjectsCommand, PutObjectCommand } from "@aws-sdk/client-s3"
-import { createHash } from "node:crypto"
 import { readdirSync, readFileSync, statSync } from "node:fs"
 import { join, relative } from "node:path"
 
 import { pathToKey } from "../src/paths.ts"
-import { BUCKET, contentType, invalidate, listPrefix, pool, s3 } from "./lib/s3.ts"
+import {
+  BUCKET,
+  CACHE_TEXT,
+  compareText,
+  contentType,
+  invalidate,
+  listPrefix,
+  pool,
+  s3,
+  storedText,
+  textMd5,
+} from "./lib/s3.ts"
 import { REPO, contentDirs } from "./lib/tree.ts"
 
 const apply = process.argv.includes("--apply")
@@ -66,16 +78,21 @@ if (only.length)
 
 const remote = await listPrefix("catalog/")
 const overwrite = process.argv.includes("--overwrite")
-const differs = (key: string, file: string) =>
-  remote.get(key)!.etag !== createHash("md5").update(readFileSync(file)).digest("hex")
+const refresh = process.argv.includes("--refresh")
+const state = new Map<string, "same" | "plain" | "differs">()
+await pool(files, 32, async ({ key, file }) => {
+  const r = remote.get(key)
+  if (r) state.set(key, await compareText(readFileSync(file), r.etag, () => textMd5(key)))
+})
 const fresh = files.filter(({ key }) => !remote.has(key))
 // Catalog-owned keys (written since CATALOG_EPOCH) update freely.
 const owned = files.filter(
-  ({ key, file }) => remote.has(key) && !remote.get(key)!.foreign && differs(key, file)
+  ({ key }) => !remote.get(key)?.foreign && state.get(key) === "differs"
 )
 // Foreign keys predate the repo; apps may still read their old shape there.
-const foreign = files.filter(({ key, file }) => remote.get(key)?.foreign && differs(key, file))
-const changed = [...fresh, ...owned, ...(overwrite ? foreign : [])]
+const foreign = files.filter(({ key }) => remote.get(key)?.foreign && state.get(key) === "differs")
+const plain = files.filter(({ key }) => !remote.get(key)?.foreign && state.get(key) === "plain")
+const changed = [...fresh, ...owned, ...(overwrite ? foreign : []), ...(refresh ? plain : [])]
 
 // --prune: catalog-owned text keys the repo no longer has (a renamed folder's
 // old copy). Pre-catalog keys and binaries are never pruned.
@@ -89,7 +106,7 @@ const orphans = prune
   : []
 
 console.log(
-  `${files.length} text files · ${fresh.length} new · ${owned.length} updated · ${foreign.length} pre-catalog keys differ${overwrite ? " (replacing)" : " (kept — pass --overwrite to replace)"}${prune ? ` · ${orphans.length} orphans to delete` : ""}${apply ? "" : " — dry run, pass --apply"}`
+  `${files.length} text files · ${fresh.length} new · ${owned.length} updated · ${foreign.length} pre-catalog keys differ${overwrite ? " (replacing)" : " (kept — pass --overwrite to replace)"}${plain.length ? ` · ${plain.length} uncompressed${refresh ? " (re-storing)" : " (--refresh)"}` : ""}${prune ? ` · ${orphans.length} orphans to delete` : ""}${apply ? "" : " — dry run, pass --apply"}`
 )
 if (!apply) {
   for (const c of changed.slice(0, 30)) console.log(`  ${c.key}`)
@@ -101,14 +118,16 @@ if (!apply) {
 
 let done = 0
 await pool(changed, 16, async ({ key, file }) => {
+  const { body, md5 } = storedText(readFileSync(file))
   await s3.send(
     new PutObjectCommand({
       Bucket: BUCKET,
       Key: key,
-      Body: readFileSync(file),
+      Body: body,
+      ContentEncoding: "gzip",
+      Metadata: { md5 },
       ContentType: contentType(key),
-      // Text changes as the catalog evolves: short edge cache, invalidated on publish.
-      CacheControl: "public, max-age=3600, stale-while-revalidate=86400",
+      CacheControl: CACHE_TEXT,
     })
   )
   if (++done % 500 === 0) console.log(`  ${done}/${changed.length}`)

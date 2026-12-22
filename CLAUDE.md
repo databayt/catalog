@@ -33,7 +33,7 @@ CI enforces the gate only over scopes whose books are verified (`.github/workflo
 ## Infra
 
 - Bucket `databayt-cdn` (private, OAC) is served by CloudFront `E3PHDXTDSBCQSJ` at `cdn.databayt.org`. A missing key returns **403**, not 404.
-- Binaries are cached `immutable` for a year, so replacing one needs an invalidation. Text is cached for an hour with stale-while-revalidate.
+- Browsers keep a binary one day and text five minutes; the edge keeps both a week and every publish clears it (`CACHE_*` in `scripts/lib/s3.ts`). Text is stored gzipped, so its ETag is not the hash of the text: compare with `compareText`, or `x-amz-meta-md5` over HTTPS. `curl` needs `--compressed`.
 - `hogwarts-databayt` is a different (public) bucket, the hogwarts upload bucket. It is not the catalog origin.
 
 ## History

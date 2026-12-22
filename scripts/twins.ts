@@ -14,7 +14,7 @@
  * pick the next book.
  *
  *   pnpm twins sd --grade g12           offline: lockfile + repo (what CI runs)
- *   pnpm twins sd --grade g12 --cdn     also HEAD both URLs; .md ETag vs local md5
+ *   pnpm twins sd --grade g12 --cdn     also HEAD both URLs; the .md hash vs the local file
  *   pnpm twins sd --grade g12 --json    machine-readable, also written to .work/twins/
  *
  * Exit 1 when a PDF is not locked or a textbook.md is missing — and, with --cdn,
@@ -47,14 +47,15 @@ const lock: Record<string, { sha256: string; bytes: number }> = JSON.parse(
 ).assets
 const md5 = (file: string) => createHash("md5").update(readFileSync(file)).digest("hex")
 
-type Remote = { status: number; etag?: string; bytes?: number }
+type Remote = { status: number; md5?: string; bytes?: number }
 async function head(url: string): Promise<Remote> {
   for (let attempt = 0; ; attempt++) {
     try {
       const r = await fetch(url, { method: "HEAD" })
       return {
         status: r.status,
-        etag: r.headers.get("etag")?.replaceAll('"', ""),
+        // Gzipped text carries its own hash; an uncompressed object's ETag is that hash.
+        md5: r.headers.get("x-amz-meta-md5") ?? r.headers.get("etag")?.replaceAll('"', ""),
         bytes: Number(r.headers.get("content-length") ?? NaN),
       }
     } catch (e) {
@@ -150,7 +151,7 @@ if (cdn) {
       t.pdf.bytesMatch = locked ? p.bytes === locked.bytes : undefined
       t.md.status = m.status
       if (t.md.exists)
-        t.md.published = m.etag === md5(join(REPO, t.curriculum, t.grade, t.subject, "textbook.md"))
+        t.md.published = m.md5 === md5(join(REPO, t.curriculum, t.grade, t.subject, "textbook.md"))
       if (p.status !== 200) t.problems.push(`PDF URL answers ${p.status}`)
       else if (t.pdf.bytesMatch === false)
         t.problems.push("CDN PDF size differs from the locked PDF")

@@ -12,6 +12,9 @@
  *                                 upload locked binaries the bucket lacks (dry run by default);
  *                                 --overwrite also replaces live objects that differ;
  *                                 a prefix narrows the blast radius (e.g. sd/g12)
+ *   pnpm assets headers [prefix] [--apply]
+ *                                 give locked binaries the current cache headers, in place: same
+ *                                 bytes, resumable, skips any object whose size is not the lock's
  *   pnpm assets pull [prefix]     download locked binaries missing locally (public CDN, no creds)
  *   pnpm assets verify            re-hash local binaries against the lockfile
  *
@@ -19,7 +22,7 @@
  * `pull` needs none.
  */
 
-import { PutObjectCommand } from "@aws-sdk/client-s3"
+import { CopyObjectCommand, HeadObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3"
 import { createHash } from "node:crypto"
 import {
   createReadStream,
@@ -33,7 +36,7 @@ import {
 import { dirname, join, relative } from "node:path"
 
 import { BINARY_EXT, keyToPath, pathToKey } from "../src/paths.ts"
-import { BUCKET, CDN, contentType, invalidate, listPrefix, pool, s3 } from "./lib/s3.ts"
+import { BUCKET, CACHE_BINARY, CDN, contentType, invalidate, listPrefix, pool, s3 } from "./lib/s3.ts"
 import { REPO, contentDirs } from "./lib/tree.ts"
 
 const LOCK = join(REPO, "assets.lock.json")
@@ -154,16 +157,49 @@ async function push(apply: boolean, overwrite: boolean, prefix: string) {
         Body: body,
         ContentType: contentType(key),
         ContentMD5: Buffer.from(md5(file), "hex").toString("base64"),
-        CacheControl: "public, max-age=31536000, immutable",
+        CacheControl: CACHE_BINARY,
       })
     )
     if (++done % 100 === 0) console.log(`  ${done}/${todo.length}`)
   })
   console.log(`uploaded ${done}`)
-  // A replaced binary is cached `immutable` for a year — without this the edge keeps
-  // serving the old bytes. A brand-new key has nothing cached, so only replacements matter.
+  // Without this the edge keeps serving the old bytes for a week. A brand-new key has nothing cached, so only replacements matter.
   const replaced = todo.filter((k) => differs.includes(k))
   if (replaced.length) await invalidate(replaced)
+}
+
+async function headers(apply: boolean, prefix: string) {
+  const { assets, remote, differs } = await remoteState(prefix)
+  const skip = new Set(differs)
+  const keys = Object.keys(assets).filter(
+    (k) => k.startsWith(`catalog/${prefix}`) && remote.has(k) && !skip.has(k)
+  )
+  const old: string[] = []
+  await pool(keys, 64, async (Key) => {
+    const h = await s3.send(new HeadObjectCommand({ Bucket: BUCKET, Key }))
+    if (h.CacheControl !== CACHE_BINARY) old.push(Key)
+  })
+  console.log(
+    `${keys.length} live binaries · ${old.length} with old headers${skip.size ? ` · ${skip.size} skipped (size differs from the lock)` : ""}${apply ? "" : " — dry run, pass --apply"}`
+  )
+  if (!apply || !old.length) return
+  let done = 0
+  await pool(old, 32, async (Key) => {
+    await s3.send(
+      new CopyObjectCommand({
+        Bucket: BUCKET,
+        Key,
+        CopySource: `${BUCKET}/${Key.split("/").map(encodeURIComponent).join("/")}`,
+        CopySourceIfMatch: remote.get(Key)!.etag,
+        MetadataDirective: "REPLACE",
+        ContentType: contentType(Key),
+        CacheControl: CACHE_BINARY,
+      })
+    )
+    if (++done % 1000 === 0) console.log(`  ${done}/${old.length}`)
+  })
+  console.log(`rewrote headers on ${done}`)
+  await invalidate(old)
 }
 
 async function pull(prefix: string) {
@@ -222,6 +258,9 @@ switch (cmd) {
   case "push":
     await push(apply, process.argv.includes("--overwrite"), arg && !arg.startsWith("--") ? arg : "")
     break
+  case "headers":
+    await headers(apply, arg && !arg.startsWith("--") ? arg : "")
+    break
   case "pull":
     await pull(arg && !arg.startsWith("--") ? arg : "")
     break
@@ -230,7 +269,7 @@ switch (cmd) {
     break
   default:
     console.log(
-      "usage: pnpm assets <lock|status [prefix]|push [prefix] [--apply] [--overwrite]|pull [prefix]|verify>"
+      "usage: pnpm assets <lock|status [prefix]|push [prefix] [--apply] [--overwrite]|headers [prefix] [--apply]|pull [prefix]|verify>"
     )
     process.exit(1)
 }
