@@ -1,0 +1,25 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c1",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c1-l1-quiz",
+      "title": "اختبار قصير: خصائص التكاثر غير الجنسي",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c1-l1-n03",
+        "sd-g12-biology-c1-l1-n02",
+        "sd-g12-biology-c1-l1-n01",
+        "g12-bio-u01-l01-q007",
+        "g12-bio-u01-l01-q008",
+        "g12-bio-u01-l01-q005"
+      ]
+    }
+  ]
+}

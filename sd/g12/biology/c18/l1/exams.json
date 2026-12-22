@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c18",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c18-l1-quiz",
+      "title": "اختبار قصير: دورة الكربون",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c18-l1-n07",
+        "sd-g12-biology-c18-l1-n09",
+        "sd-g12-biology-c18-l1-n04",
+        "sd-g12-biology-c18-l1-n03",
+        "sd-g12-biology-c18-l1-n02",
+        "g12-bio-u18-l01-q004",
+        "g12-bio-u18-l01-q003",
+        "g12-bio-u18-l01-q005",
+        "g12-bio-u18-l01-q001",
+        "g12-bio-u18-l01-q009"
+      ]
+    }
+  ]
+}

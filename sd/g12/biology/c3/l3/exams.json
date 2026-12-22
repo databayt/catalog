@@ -1,0 +1,27 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c3",
+    "lesson": "l3"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c3-l3-quiz",
+      "title": "اختبار قصير: التلقيح الاختباري",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "g12-bio-u03-l03-q005",
+        "g12-bio-u03-l03-q003",
+        "sd-g12-biology-c3-l3-n04",
+        "g12-bio-u03-l03-q006",
+        "g12-bio-u03-l03-q004",
+        "sd-g12-biology-c3-l3-n03",
+        "g12-bio-u03-l03-q001",
+        "sd-g12-biology-c3-l3-n01"
+      ]
+    }
+  ]
+}
