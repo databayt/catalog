@@ -95,6 +95,12 @@ function checkAssessments(dir: string, scope: Record<string, string>) {
     if (a && JSON.stringify(a.scope) !== JSON.stringify(scope))
       fail("scope.mismatch", rel(as), `scope ${JSON.stringify(a.scope)} ≠ path`)
   }
+  const ms = join(dir, "materials.json")
+  if (existsSync(ms)) {
+    const m = parse("materials", ms)
+    if (m && JSON.stringify(m.scope) !== JSON.stringify(scope))
+      fail("scope.mismatch", rel(ms), `scope ${JSON.stringify(m.scope)} ≠ path`)
+  }
   const ex = join(dir, "exams.json")
   if (existsSync(ex)) {
     const e = parse("exams", ex)

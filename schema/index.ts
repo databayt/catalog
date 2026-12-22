@@ -356,10 +356,38 @@ export const Assignments = z.strictObject({
 })
 export type Assignments = z.infer<typeof Assignments>
 
+/** Something free on the internet that explains the same lesson. A link, never a copy. */
+export const Material = z.strictObject({
+  id: z.string().min(1),
+  kind: z.enum(["video", "audio", "article", "book"]),
+  title: z.string().min(1),
+  url: z.url({ protocol: /^https$/ }),
+  /** Who made it: a channel, a site, an author. */
+  source: z.string().min(1),
+  lang: z.string().min(2),
+  /** Its reuse terms, when the page states them. */
+  license: z.string().min(1).optional(),
+  /** Why it fits this lesson, for the student, in one sentence. */
+  why: z.string().min(1),
+  /** When the link last answered. */
+  checkedOn: z.iso.date(),
+})
+export type Material = z.infer<typeof Material>
+
+/** Written only by `pnpm materials approve`. An empty list means a person looked and nothing was good enough. */
+export const Materials = z.strictObject({
+  $schema: z.string().optional(),
+  scope: Scope,
+  approvedOn: z.iso.date(),
+  materials: z.array(Material),
+})
+export type Materials = z.infer<typeof Materials>
+
 export const SCHEMAS = {
   curriculum: Curriculum,
   structure: Structure,
   qbank: QBank,
   exams: Exams,
   assignments: Assignments,
+  materials: Materials,
 } as const
