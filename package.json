@@ -27,7 +27,8 @@
     "test": "tsx --test scripts/*.test.ts",
     "migrate": "tsx scripts/migrate/run.ts",
     "twins": "tsx scripts/twins.ts",
-    "sources": "tsx scripts/sources.ts"
+    "sources": "tsx scripts/sources.ts",
+    "lessons": "tsx scripts/lessons.ts"
   },
   "dependencies": {
     "zod": "^4.1.0"

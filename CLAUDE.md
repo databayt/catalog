@@ -23,6 +23,7 @@ This is the standalone curriculum repository. Apps (hogwarts first) consume it t
 | `pnpm index` / `--check`                       | regenerate / check `index.json`                      |
 | `pnpm schema:json` / `--check`                 | regenerate / check `schema/*.schema.json`            |
 | `pnpm assets lock\|status\|push\|pull\|verify` | binaries vs the CDN                                  |
+| `pnpm lessons <cur>/<g>/<subject> [--apply]`   | cut `lesson.md` per lesson from the verified twin; `--check` in CI. Never edit one |
 | `pnpm publish:cdn [--apply] [--overwrite]`     | text → CDN, then a CloudFront invalidation           |
 | `pnpm typecheck`                               | tsc                                                  |
 
