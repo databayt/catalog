@@ -1,0 +1,53 @@
+{
+  "source": "دليل امتحان الشهادة الثانوية 2027، ص 83",
+  "units": [
+    {
+      "title": "التكاثر",
+      "chapters": [
+        "c1",
+        "c2"
+      ],
+      "marks": 40
+    },
+    {
+      "title": "الوراثة",
+      "chapters": [
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c16",
+        "c17"
+      ],
+      "marks": 35
+    },
+    {
+      "title": "النظام البيئي",
+      "chapters": [
+        "c18",
+        "c19",
+        "c20",
+        "c21",
+        "c22"
+      ],
+      "marks": 25
+    }
+  ],
+  "levels": {
+    "remember": 20,
+    "understand": 30,
+    "apply": 40,
+    "analyze": 10
+  },
+  "durationMinutes": 180,
+  "totalMarks": 100
+}

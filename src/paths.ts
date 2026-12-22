@@ -51,9 +51,9 @@ export function subjectId(curriculum: string, grade: string, subject: string): s
 
 /** Text files a subject, chapter or lesson folder may hold. */
 export const TEXT_FILES = {
-  subject: ["structure.json", "qbank.json", "exams.json", "textbook.md"],
-  chapter: ["qbank.json", "exams.json"],
-  lesson: ["lesson.md", "qbank.json", "exams.json"],
+  subject: ["structure.json", "qbank.json", "exams.json", "textbook.md", "summary.md"],
+  chapter: ["qbank.json", "exams.json", "summary.md"],
+  lesson: ["lesson.md", "summary.md", "qbank.json", "exams.json", "assignments.json"],
 } as const
 
 /** Binary files a subject folder may hold. They live on the CDN, not in git. */

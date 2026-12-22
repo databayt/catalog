@@ -255,6 +255,10 @@ export type Structure = z.infer<typeof Structure>
 
 export const QuestionType = z.enum(["mcq", "true_false", "fill_blank", "short_answer"])
 
+export const Difficulty = z.enum(["easy", "medium", "hard"])
+/** Bloom's levels, the exam guide's "levels of knowledge". */
+export const Level = z.enum(["remember", "understand", "apply", "analyze", "evaluate", "create"])
+
 export const Question = z.strictObject({
   id: z.string().min(1),
   type: QuestionType,
@@ -262,6 +266,11 @@ export const Question = z.strictObject({
   options: z.array(z.string()).optional(),
   answer: z.union([z.string(), z.number(), z.boolean(), z.array(z.string())]),
   explanation: z.string().optional(),
+  /** PDF page the answer is on, and the book's words that prove it. `pnpm study` checks both. */
+  page: z.number().int().positive().optional(),
+  quote: z.string().min(1).optional(),
+  difficulty: Difficulty.optional(),
+  level: Level.optional(),
 })
 export type Question = z.infer<typeof Question>
 
@@ -274,9 +283,13 @@ export const Scope = z.strictObject({
   lesson: LessonSlug.optional(),
 })
 
+/** Hash of the `lesson.md` a file was written from. A different hash today means it is stale. */
+const LessonHash = z.string().regex(/^[0-9a-f]{16}$/)
+
 export const QBank = z.strictObject({
   $schema: z.string().optional(),
   scope: Scope,
+  lessonHash: LessonHash.optional(),
   questions: z.array(Question).min(1),
 })
 export type QBank = z.infer<typeof QBank>
@@ -310,6 +323,8 @@ export const Exam = z
     "an exam needs questions or questionIds"
   )
 
+export type Exam = z.infer<typeof Exam>
+
 export const Exams = z.strictObject({
   $schema: z.string().optional(),
   scope: Scope,
@@ -317,9 +332,34 @@ export const Exams = z.strictObject({
 })
 export type Exams = z.infer<typeof Exams>
 
+/** Work a student does outside the lesson. */
+export const Assignment = z.strictObject({
+  id: z.string().min(1),
+  /** homework: practice, about 20 minutes. assignment: a longer task with something to hand in. */
+  kind: z.enum(["homework", "assignment"]),
+  title: z.string().min(1),
+  instructions: z.string().min(1),
+  tasks: z.array(z.string().min(1)).min(1),
+  minutes: z.number().int().positive(),
+  /** What a full-mark answer shows, for the teacher. */
+  rubric: z.array(z.string().min(1)).min(1),
+  /** PDF pages it draws on. */
+  pages: z.array(z.number().int().positive()).min(1),
+})
+export type Assignment = z.infer<typeof Assignment>
+
+export const Assignments = z.strictObject({
+  $schema: z.string().optional(),
+  scope: Scope,
+  lessonHash: LessonHash.optional(),
+  assignments: z.array(Assignment).min(1),
+})
+export type Assignments = z.infer<typeof Assignments>
+
 export const SCHEMAS = {
   curriculum: Curriculum,
   structure: Structure,
   qbank: QBank,
   exams: Exams,
+  assignments: Assignments,
 } as const

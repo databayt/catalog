@@ -89,6 +89,12 @@ function checkAssessments(dir: string, scope: Record<string, string>) {
       if (ids.size !== q.questions.length) fail("qbank.duplicate-id", rel(qb))
     }
   }
+  const as = join(dir, "assignments.json")
+  if (existsSync(as)) {
+    const a = parse("assignments", as)
+    if (a && JSON.stringify(a.scope) !== JSON.stringify(scope))
+      fail("scope.mismatch", rel(as), `scope ${JSON.stringify(a.scope)} ≠ path`)
+  }
   const ex = join(dir, "exams.json")
   if (existsSync(ex)) {
     const e = parse("exams", ex)

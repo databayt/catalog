@@ -28,7 +28,8 @@
     "migrate": "tsx scripts/migrate/run.ts",
     "twins": "tsx scripts/twins.ts",
     "sources": "tsx scripts/sources.ts",
-    "lessons": "tsx scripts/lessons.ts"
+    "lessons": "tsx scripts/lessons.ts",
+    "study": "tsx scripts/study.ts"
   },
   "dependencies": {
     "zod": "^4.1.0"

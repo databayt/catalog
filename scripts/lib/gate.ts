@@ -25,6 +25,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 
 import type { Structure } from "../../schema/index.ts"
+import { packProblem } from "./study.ts"
 import { REPO, contentDirs } from "./tree.ts"
 import { gradeOrder } from "./vocab.ts"
 
@@ -196,17 +197,23 @@ export function inspect(cur: string, grade: string, subject: string): Report {
   else gates.twin = true
 
   // ---------------------------------------------------------------- assessment
+  // Every lesson has a checked pack written from today's text; chapters and the book have exams made
+  // from those banks. There is no chapter or book bank: a question has one home, its lesson.
   const missing: string[] = []
-  for (const l of lessonDirs)
-    for (const f of ["qbank.json", "exams.json"]) if (!existsSync(join(dir, l, f))) missing.push(join(l, f))
-  for (const c of chapterDirs)
-    for (const f of ["qbank.json", "exams.json"]) if (!existsSync(join(dir, c, f))) missing.push(join(c, f))
-  for (const f of ["qbank.json", "exams.json"]) if (!existsSync(join(dir, f))) missing.push(f)
+  for (const c of s.chapters) {
+    for (const l of c.lessons) {
+      const at = join(dir, c.slug, l.slug)
+      const p = packProblem((f) => (existsSync(join(at, f)) ? readFileSync(join(at, f), "utf8") : null))
+      if (p) missing.push(`${c.slug}/${l.slug} ${p}`)
+    }
+    if (c.lessons.length > 1 && !existsSync(join(dir, c.slug, "exams.json"))) missing.push(`${c.slug} exam`)
+  }
+  if (!existsSync(join(dir, "exams.json"))) missing.push("book exams")
 
   if (!gates.twin) reasons.push("assessment: blocked by twin")
   else if (lessonDirs.length === 0) reasons.push("assessment: no lesson folders")
   else if (missing.length)
-    reasons.push(`assessment: ${missing.length} missing files (${missing.slice(0, 3).join(", ")}…)`)
+    reasons.push(`assessment: ${missing.length} missing (${missing.slice(0, 3).join(", ")}…)`)
   else gates.assessment = true
 
   // ---------------------------------------------------------------- violations
