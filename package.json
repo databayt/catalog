@@ -29,7 +29,8 @@
     "twins": "tsx scripts/twins.ts",
     "sources": "tsx scripts/sources.ts",
     "lessons": "tsx scripts/lessons.ts",
-    "study": "tsx scripts/study.ts"
+    "study": "tsx scripts/study.ts",
+    "books": "tsx scripts/books.ts"
   },
   "dependencies": {
     "zod": "^4.1.0"
