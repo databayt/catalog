@@ -56,6 +56,18 @@ const books = gateReports({ curricula, grade })
     const packs = lessons.map((d) =>
       packProblem((f) => (existsSync(join(d, f)) ? readFileSync(join(d, f), "utf8") : null))
     )
+    // One line per chapter: that is what a person approves at once.
+    const found = s.chapters
+      .map((c) => ({
+        c,
+        n: c.lessons.filter(
+          (l) =>
+            existsSync(join(REPO, ".work", "materials", path, `${c.slug}-${l.slug}`, "pending.json")) &&
+            !existsSync(join(dir, c.slug, l.slug, "materials.json"))
+        ).length,
+      }))
+      .filter((x) => x.n)
+    for (const { c } of found) waiting.push({ kind: "materials", id: r.id, text: c.title.ar ?? c.title.en ?? c.slug })
     const twin = r.gates.twin
     const facts: Facts = {
       pdf: `catalog/${path}/textbook.pdf` in lock,
@@ -69,6 +81,7 @@ const books = gateReports({ curricula, grade })
       lessonsCut: lessons.filter((d) => existsSync(join(d, "lesson.md"))).length,
       packs: packs.filter((p) => p === null).length,
       materials: lessons.filter((d) => existsSync(join(d, "materials.json"))).length,
+      materialsWaiting: found.reduce((n, x) => n + x.n, 0),
       live: sensor?.cdn ? (sensor.twins.find((t) => t.id === r.id)?.md.published ?? null) : null,
     }
     const done = stagesOf(facts)
@@ -108,6 +121,6 @@ else {
   console.log(`\n${books.length} books · stages: ${STAGES.join(" → ")}`)
   for (const s of STAGES) console.log(`  ${s.padEnd(11)} ${books.filter((b) => b.stages[s]).length}`)
   console.log(`\n${waiting.length} waiting for a person`)
-  for (const k of ["edition", "book", "pages", "lesson"] as const)
+  for (const k of ["edition", "book", "pages", "lesson", "materials"] as const)
     console.log(`  ${k.padEnd(8)} ${waiting.filter((x) => x.kind === k).length}`)
 }

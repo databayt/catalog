@@ -32,6 +32,8 @@ export type Facts = {
   packs: number
   /** Lessons with approved materials. */
   materials: number
+  /** Lessons whose materials were found and wait for a person. */
+  materialsWaiting: number
   /** The CDN held this text at the last `pnpm twins --cdn`; null when never checked. */
   live: boolean | null
 }
@@ -56,7 +58,7 @@ export function stagesOf(f: Facts): Record<Stage, boolean> {
 export const nextStage = (done: Record<Stage, boolean>): Stage | null => STAGES.find((s) => !done[s]) ?? null
 
 export type Waiting = {
-  kind: "edition" | "book" | "pages" | "lesson"
+  kind: "edition" | "book" | "pages" | "lesson" | "materials"
   id: string
   /** What a person has to look at, in one sentence. */
   text: string

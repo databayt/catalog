@@ -8,7 +8,7 @@ import { type Facts, nextStage, stagesOf } from "./lib/books.ts"
 
 const facts = (over: Partial<Facts> = {}): Facts => ({
   pdf: true, book: true, structure: true, twin: true, full: true, pages: 10, pagesDone: 10,
-  lessons: 4, lessonsCut: 4, packs: 4, materials: 4, live: true, ...over,
+  lessons: 4, lessonsCut: 4, packs: 4, materials: 4, materialsWaiting: 0, live: true, ...over,
 })
 const next = (over: Partial<Facts>) => nextStage(stagesOf(facts(over)))
 
