@@ -10,6 +10,7 @@
  *   pnpm study reveal <book> <c1/l1>            freeze answers.json as first.json, then print the key
  *   pnpm study settle <book> <c1/l1>            kept.json + first.json + answers.json -> the lesson folder
  *   pnpm study exams  <book>                    chapter tests, midterm and final from the banks
+ *   pnpm study digest <book> [--settle]         chapter and book summaries: lay out the stale ones, then save them
  *
  * <book> is <cur>/<grade>/<subject>.
  */
@@ -24,6 +25,7 @@ import {
   LEVELS,
   type Verdict,
   confirmed,
+  digests,
   lessonBody,
   lessonHash,
   packProblem,
@@ -302,9 +304,42 @@ function exams() {
   console.log(`${tests} chapter tests, a midterm (30) and a final (50), weighted by ${plan.source}`)
 }
 
-const run = { status, prep, sift: doSift, reveal, settle, exams }[cmd ?? ""]
+/** Without --settle: one source file per missing or stale summary. With it: what a model wrote goes to its folder. */
+function digest() {
+  const b = book(bookArg!)
+  const w = join(b.work, "digest")
+  const rows = digests(b.s, (p) => (existsSync(join(b.dir, p)) ? readFileSync(join(b.dir, p), "utf8") : null)).filter((d) => !d.current)
+  if (!argv.includes("--settle")) {
+    rmSync(w, { recursive: true, force: true })
+    mkdirSync(w, { recursive: true })
+    for (const d of rows) writeFileSync(join(w, `${d.key}.source.md`), d.source + "\n")
+    return console.log(JSON.stringify({ dir: w, keys: rows.map((d) => d.key) }))
+  }
+  const saved: string[] = []
+  const refused: string[] = []
+  for (const d of rows) {
+    const f = join(w, `${d.key}.md`)
+    const text = existsSync(f) ? readFileSync(f, "utf8").replace(/^---\n[^]*?\n---\n/, "").trim() : ""
+    const words = text.split(/\s+/).length
+    if (words < 40 || words > 900) {
+      refused.push(`${d.key}: ${text ? `${words} words` : "not written"}`)
+      continue
+    }
+    const c = b.s.chapters.find((x) => x.slug === d.key)
+    const t = (c ?? b.s).title
+    const title = (b.s.lang === "ar" ? t.ar : t.en) ?? t.ar ?? t.en ?? ""
+    writeFileSync(
+      join(b.dir, c ? c.slug : "", "summary.md"),
+      `---\ntitle: ${JSON.stringify(title)}\nid: ${b.id}${c ? `-${c.slug}` : ""}\nlang: ${b.s.lang}\nsourceHash: "${d.hash}"\n---\n\n${text}\n`
+    )
+    saved.push(d.key)
+  }
+  console.log(JSON.stringify({ saved, refused }))
+}
+
+const run = { digest, status, prep, sift: doSift, reveal, settle, exams }[cmd ?? ""]
 if (!run || (cmd !== "status" && !bookArg)) {
-  console.error("usage: pnpm study status [<book>] | prep <book> | sift <book> <c/l> | reveal <book> <c/l> | settle <book> <c/l> | exams <book>")
+  console.error("usage: pnpm study status [<book>] | prep <book> | sift <book> <c/l> | reveal <book> <c/l> | settle <book> <c/l> | exams <book> | digest <book>")
   process.exit(2)
 }
 run()

@@ -24,6 +24,25 @@ export function packProblem(read: (file: string) => string | null): "no lesson.m
   return hash === lessonHash(lesson) ? null : "stale"
 }
 
+/** Chapters with more than one lesson, and the book, get a summary of their lessons' summaries. */
+export function digests(
+  s: { chapters: { slug: string; lessons: { slug: string }[] }[] },
+  read: (path: string) => string | null
+): { key: string; source: string; hash: string; current: boolean }[] {
+  const parts = s.chapters.map((c) => ({
+    c,
+    texts: c.lessons.map((l) => read(`${c.slug}/${l.slug}/summary.md`)),
+  }))
+  const all = [...parts.filter((p) => p.texts.length > 1).map((p) => ({ key: p.c.slug, texts: p.texts })), { key: "book", texts: parts.flatMap((p) => p.texts) }]
+  return all.flatMap(({ key, texts }) => {
+    if (!texts.length || texts.includes(null)) return [] // its lessons come first
+    const source = texts.map((t) => lessonBody(t!)).join("\n\n---\n\n")
+    const hash = lessonHash(source)
+    const own = read(key === "book" ? "summary.md" : `${key}/summary.md`)
+    return [{ key, source, hash, current: !!own?.includes(`sourceHash: "${hash}"`) }]
+  })
+}
+
 /** Letters and digits only, so tashkeel, punctuation, Markdown and line breaks never matter. */
 export const plain = (s: string) =>
   s

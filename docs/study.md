@@ -35,6 +35,13 @@ What the student must leave with: the idea in two or three sentences, then the p
 "المصطلحات" list of the lesson's terms with their meanings. A table only where the lesson compares things. A quarter of
 the lesson's length at most, 400 words at most, 60 at least unless the lesson is shorter. No title line, no page marks.
 
+### Chapter and book summaries
+
+Written from the lessons' checked summaries (`digest/<c>.source.md`) and nothing else, so no new claim can enter.
+A chapter: what ties its lessons together in two or three sentences, then the points to revise, then the ideas students
+mix up. 300 words at most. The book (`book.source.md`): one line for what the book is about, then one short paragraph for
+each chapter in order. 800 words at most. No title line. A one-lesson chapter has none: its lesson's summary is it.
+
 ### Homework and assignment
 
 One `homework` (about 20 minutes, 3 to 5 tasks that practise the lesson) and one `assignment` (a longer task with
@@ -52,6 +59,7 @@ lists of strings. `rubric`: what a full-mark answer shows, one point an entry.
 | Answer every question with the lesson and no key | | another model |
 | Freeze those answers, then show the key to compare | `pnpm study reveal <book> <c/l>` | script |
 | Keep the confirmed questions, make the quiz, write the lesson folder | `pnpm study settle <book> <c/l>` | script |
+| Lay out missing or stale chapter and book summaries; save what was written | `pnpm study digest <book> [--settle]` | script |
 | Chapter tests, midterm, final | `pnpm study exams <book>` | script |
 
 An older bank goes through the same steps; a question that fails is dropped. Each file carries `lessonHash`. When the

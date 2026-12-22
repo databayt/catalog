@@ -30,6 +30,8 @@ export type Facts = {
   lessons: number
   lessonsCut: number
   packs: number
+  /** Chapter and book summaries are written and match the lessons' own. */
+  digests: boolean
   /** Lessons with approved materials. */
   materials: number
   /** Lessons whose materials were found and wait for a person. */
@@ -48,7 +50,7 @@ export function stagesOf(f: Facts): Record<Stage, boolean> {
     transcribe: f.twin || (f.pages > 0 && f.pagesDone >= f.pages),
     verify: f.twin && f.full,
     lessons: f.twin && all(f.lessonsCut),
-    study: f.twin && all(f.packs),
+    study: f.twin && all(f.packs) && f.digests,
     materials: all(f.materials),
     live: f.twin && f.live === true,
   }

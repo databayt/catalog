@@ -5,7 +5,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import type { Question } from "../schema/index.ts"
-import { confirmed, lessonHash, packProblem, paper, pick, share, sift } from "./lib/study.ts"
+import { confirmed, digests, lessonHash, packProblem, paper, pick, share, sift } from "./lib/study.ts"
 
 const lesson = `---
 title: "x"
@@ -114,4 +114,17 @@ test("an exam follows the marks per unit, spreads over lessons, and never change
 
 test("a small bank gives a shorter paper, never a repeated question", () => {
   assert.equal(pick(new Map([["l1", many(3, "apply", "a")]]), 10, "s").length, 3)
+})
+
+test("a chapter summary goes stale when one of its lessons' summaries changes", () => {
+  const s = { chapters: [{ slug: "c1", lessons: [{ slug: "l1" }, { slug: "l2" }] }, { slug: "c2", lessons: [{ slug: "l1" }] }] }
+  const files: Record<string, string> = { "c1/l1/summary.md": "one", "c1/l2/summary.md": "two" }
+  const run = () => digests(s, (p) => files[p] ?? null)
+  assert.deepEqual(run().map((d) => d.key), ["c1"], "the book waits for its last lesson")
+  files["c2/l1/summary.md"] = "three"
+  assert.deepEqual(run().map((d) => d.key), ["c1", "book"], "a one-lesson chapter has none")
+  files["c1/summary.md"] = `---\nsourceHash: "${run()[0]!.hash}"\n---\n\ntext`
+  assert.equal(run()[0]!.current, true)
+  files["c1/l2/summary.md"] = "two, corrected"
+  assert.equal(run()[0]!.current, false)
 })

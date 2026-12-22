@@ -15,7 +15,7 @@ import type { Structure } from "../schema/index.ts"
 import { type Facts, STAGES, type Waiting, nextStage, stagesOf } from "./lib/books.ts"
 import { frontMatter, gateReports } from "./lib/gate.ts"
 import { cutLessons } from "./lib/lessons.ts"
-import { packProblem } from "./lib/study.ts"
+import { digests, packProblem } from "./lib/study.ts"
 import { REPO } from "./lib/tree.ts"
 
 const argv = process.argv.slice(2)
@@ -80,6 +80,7 @@ const books = gateReports({ curricula, grade })
       lessons: lessons.length,
       lessonsCut: lessons.filter((d) => existsSync(join(d, "lesson.md"))).length,
       packs: packs.filter((p) => p === null).length,
+      digests: packs.every((p) => p === null) && digests(s, (p) => (existsSync(join(dir, p)) ? readFileSync(join(dir, p), "utf8") : null)).every((d) => d.current),
       materials: lessons.filter((d) => existsSync(join(d, "materials.json"))).length,
       materialsWaiting: found.reduce((n, x) => n + x.n, 0),
       live: sensor?.cdn ? (sensor.twins.find((t) => t.id === r.id)?.md.published ?? null) : null,
