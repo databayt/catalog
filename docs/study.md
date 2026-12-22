@@ -39,7 +39,8 @@ the lesson's length at most, 400 words at most, 60 at least unless the lesson is
 
 One `homework` (about 20 minutes, 3 to 5 tasks that practise the lesson) and one `assignment` (a longer task with
 something to hand in: an observation, a labelled drawing, a comparison, a small survey). Both can be done in a Sudanese
-home with no laboratory, no internet and no purchase, and are safe for a student alone. `rubric`: what a full-mark answer shows.
+home with no laboratory, no internet and no purchase, and are safe for a student alone. `tasks` and `rubric` are
+lists of strings. `rubric`: what a full-mark answer shows, one point an entry.
 
 ## What the machine does
 

@@ -162,6 +162,12 @@ function doSift() {
     return []
   })
   const { kept, dropped } = sift(questions, readFileSync(join(w, "lesson.md"), "utf8"))
+  // The writer hears about a malformed assignment now, not the checker at the very end.
+  read<{ assignments: Record<string, unknown>[] }>(join(w, "assignments.json")).assignments.forEach((a, i) => {
+    const p = Assignment.safeParse({ ...a, id: `a${i + 1}` })
+    if (!p.success)
+      malformed.push({ id: `assignments.json #${i + 1}`, why: p.error.issues.map((e) => `${e.path.join(".")}: ${e.message}`).join("; ") })
+  })
   const key = kept.map(shuffled)
   for (const f of ["first.json", "answers.json"]) rmSync(join(w, f), { force: true }) // answers to other questions
   write(join(w, "kept.json"), key)
@@ -224,7 +230,9 @@ function settle() {
   }
   write(join(l.dir, "qbank.json"), { scope, lessonHash: hash, questions })
   write(join(l.dir, "assignments.json"), { scope, lessonHash: hash, assignments })
-  if (quiz.questionIds!.length >= FLOOR) write(join(l.dir, "exams.json"), { scope, exams: [quiz] })
+  // Too few short questions for a quiz: the lesson keeps its bank, and an older quiz goes.
+  if (quiz.questionIds!.length < FLOOR) rmSync(join(l.dir, "exams.json"), { force: true })
+  else write(join(l.dir, "exams.json"), { scope, exams: [quiz] })
   writeFileSync(
     join(l.dir, "summary.md"),
     `---\ntitle: ${JSON.stringify(l.title)}\nid: ${id}\nlang: ${b.s.lang}\nlessonHash: "${hash}"\n---\n\n${summary}\n`
