@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c2",
+    "lesson": "l10"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c2-l10-quiz",
+      "title": "اختبار قصير: التكاثر الجنسي في النباتات الزهرية",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c2-l10-n15",
+        "sd-g12-biology-c2-l10-n03",
+        "sd-g12-biology-c2-l10-n02",
+        "sd-g12-biology-c2-l10-n01",
+        "sd-g12-biology-c2-l10-n05",
+        "g12-bio-u02-l10-q009",
+        "g12-bio-u02-l10-q008",
+        "g12-bio-u02-l10-q010",
+        "g12-bio-u02-l10-q002",
+        "g12-bio-u02-l10-q006"
+      ]
+    }
+  ]
+}

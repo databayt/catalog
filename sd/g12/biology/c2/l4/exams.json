@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c2",
+    "lesson": "l4"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c2-l4-quiz",
+      "title": "اختبار قصير: طريقتا التكاثر الجنسي",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "g12-bio-u02-l04-q011",
+        "sd-g12-biology-c2-l4-n06",
+        "g12-bio-u02-l04-q007",
+        "sd-g12-biology-c2-l4-n05",
+        "sd-g12-biology-c2-l4-n04",
+        "sd-g12-biology-c2-l4-n03",
+        "g12-bio-u02-l04-q005",
+        "g12-bio-u02-l04-q008",
+        "sd-g12-biology-c2-l4-n02",
+        "sd-g12-biology-c2-l4-n07"
+      ]
+    }
+  ]
+}

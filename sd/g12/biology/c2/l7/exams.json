@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c2",
+    "lesson": "l7"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c2-l7-quiz",
+      "title": "اختبار قصير: التكاثر الجنسي في الديدان الشريطية",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c2-l7-n09",
+        "sd-g12-biology-c2-l7-n05",
+        "sd-g12-biology-c2-l7-n03",
+        "sd-g12-biology-c2-l7-n02",
+        "sd-g12-biology-c2-l7-n04",
+        "g12-bio-u02-l07-q010",
+        "g12-bio-u02-l07-q002",
+        "g12-bio-u02-l07-q004",
+        "g12-bio-u02-l07-q006",
+        "g12-bio-u02-l07-q003"
+      ]
+    }
+  ]
+}

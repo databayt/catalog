@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c2",
+    "lesson": "l9"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c2-l9-quiz",
+      "title": "اختبار قصير: التكاثر الجنسي في الضفدعة",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c2-l9-n06",
+        "sd-g12-biology-c2-l9-n01",
+        "g12-bio-u02-l09-q009",
+        "sd-g12-biology-c2-l9-n02",
+        "g12-bio-u02-l09-q010",
+        "g12-bio-u02-l09-q002",
+        "g12-bio-u02-l09-q003",
+        "g12-bio-u02-l09-q005",
+        "g12-bio-u02-l09-q007",
+        "g12-bio-u02-l09-q001"
+      ]
+    }
+  ]
+}

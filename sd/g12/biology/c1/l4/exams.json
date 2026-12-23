@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c1",
+    "lesson": "l4"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c1-l4-quiz",
+      "title": "اختبار قصير: طرق التكاثر غير الجنسي",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c1-l4-n02",
+        "sd-g12-biology-c1-l4-n03",
+        "sd-g12-biology-c1-l4-n01",
+        "sd-g12-biology-c1-l4-n04",
+        "g12-bio-u01-l04-q010",
+        "g12-bio-u01-l04-q005",
+        "sd-g12-biology-c1-l4-n14",
+        "g12-bio-u01-l04-q003",
+        "g12-bio-u01-l04-q007",
+        "sd-g12-biology-c1-l4-n05"
+      ]
+    }
+  ]
+}

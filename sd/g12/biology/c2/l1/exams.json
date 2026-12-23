@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c2",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c2-l1-quiz",
+      "title": "اختبار قصير: خصائص التكاثر الجنسي",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c2-l1-n03",
+        "sd-g12-biology-c2-l1-n01",
+        "sd-g12-biology-c2-l1-n04",
+        "sd-g12-biology-c2-l1-n02",
+        "g12-bio-u02-l01-q004",
+        "g12-bio-u02-l01-q003",
+        "sd-g12-biology-c2-l1-n08",
+        "sd-g12-biology-c2-l1-n07",
+        "g12-bio-u02-l01-q001",
+        "g12-bio-u02-l01-q002"
+      ]
+    }
+  ]
+}

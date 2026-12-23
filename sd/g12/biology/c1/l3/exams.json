@@ -1,0 +1,24 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c1",
+    "lesson": "l3"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c1-l3-quiz",
+      "title": "اختبار قصير: عيوب التكاثر غير الجنسي",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c1-l3-n03",
+        "sd-g12-biology-c1-l3-n02",
+        "g12-bio-u01-l03-q002",
+        "g12-bio-u01-l03-q003",
+        "g12-bio-u01-l03-q008"
+      ]
+    }
+  ]
+}

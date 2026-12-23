@@ -1,0 +1,28 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c2",
+    "lesson": "l8"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c2-l8-quiz",
+      "title": "اختبار قصير: التكاثر الجنسي في الحشرات",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c2-l8-n01",
+        "sd-g12-biology-c2-l8-n04",
+        "sd-g12-biology-c2-l8-n02",
+        "sd-g12-biology-c2-l8-n03",
+        "g12-bio-u02-l08-q006",
+        "g12-bio-u02-l08-q010",
+        "g12-bio-u02-l08-q005",
+        "g12-bio-u02-l08-q002",
+        "g12-bio-u02-l08-q001"
+      ]
+    }
+  ]
+}
