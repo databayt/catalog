@@ -1,0 +1,27 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c4",
+    "lesson": "l2"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c4-l2-quiz",
+      "title": "اختبار قصير: أهم صفات الجينات",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c4-l2-n05",
+        "sd-g12-biology-c4-l2-n04",
+        "sd-g12-biology-c4-l2-n03",
+        "sd-g12-biology-c4-l2-n02",
+        "g12-bio-u04-l02-q005",
+        "g12-bio-u04-l02-q001",
+        "g12-bio-u04-l02-q007",
+        "g12-bio-u04-l02-q002"
+      ]
+    }
+  ]
+}

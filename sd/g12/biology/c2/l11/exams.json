@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c2",
+    "lesson": "l11"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c2-l11-quiz",
+      "title": "اختبار قصير: التكاثر الجنسي في الإنسان",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c2-l11-n15",
+        "sd-g12-biology-c2-l11-n09",
+        "sd-g12-biology-c2-l11-n07",
+        "sd-g12-biology-c2-l11-n12",
+        "g12-bio-u02-l11-q002",
+        "sd-g12-biology-c2-l11-n03",
+        "sd-g12-biology-c2-l11-n16",
+        "g12-bio-u02-l11-q011",
+        "g12-bio-u02-l11-q003",
+        "g12-bio-u02-l11-q009"
+      ]
+    }
+  ]
+}

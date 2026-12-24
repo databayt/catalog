@@ -1,0 +1,25 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c9",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c9-l1-quiz",
+      "title": "اختبار قصير: الصفات المرتبطة بصبغي الجنس Y",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c9-l1-n03",
+        "sd-g12-biology-c9-l1-n01",
+        "g12-bio-u09-l01-q004",
+        "g12-bio-u09-l01-q002",
+        "g12-bio-u09-l01-q001",
+        "g12-bio-u09-l01-q003"
+      ]
+    }
+  ]
+}

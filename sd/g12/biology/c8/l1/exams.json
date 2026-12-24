@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c8",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c8-l1-quiz",
+      "title": "اختبار قصير: تحديد الجنس اعتماداً على اختلاف عدد الصبغيات",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c8-l1-n04",
+        "sd-g12-biology-c8-l1-n03",
+        "sd-g12-biology-c8-l1-n02",
+        "sd-g12-biology-c8-l1-n01",
+        "g12-bio-u08-l01-q009",
+        "g12-bio-u08-l01-q005",
+        "g12-bio-u08-l01-q006",
+        "g12-bio-u08-l01-q002",
+        "g12-bio-u08-l01-q007",
+        "g12-bio-u08-l01-q001"
+      ]
+    }
+  ]
+}

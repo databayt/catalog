@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c3",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c3-l1-quiz",
+      "title": "اختبار قصير: قانون مندل الأول",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c3-l1-n13",
+        "sd-g12-biology-c3-l1-n07",
+        "sd-g12-biology-c3-l1-n08",
+        "sd-g12-biology-c3-l1-n06",
+        "sd-g12-biology-c3-l1-n09",
+        "sd-g12-biology-c3-l1-n01",
+        "g12-bio-u03-l01-q007",
+        "g12-bio-u03-l01-q005",
+        "g12-bio-u03-l01-q006",
+        "g12-bio-u03-l01-q002"
+      ]
+    }
+  ]
+}

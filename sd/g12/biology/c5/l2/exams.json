@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c5",
+    "lesson": "l2"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c5-l2-quiz",
+      "title": "اختبار قصير: التحور في النسبة المندلية 9:3:3:1",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c5-l2-n07",
+        "sd-g12-biology-c5-l2-n03",
+        "sd-g12-biology-c5-l2-n01",
+        "sd-g12-biology-c5-l2-n04",
+        "sd-g12-biology-c5-l2-n05",
+        "g12-bio-u05-l02-q003",
+        "g12-bio-u05-l02-q008",
+        "g12-bio-u05-l02-q005",
+        "g12-bio-u05-l02-q002",
+        "g12-bio-u05-l02-q001"
+      ]
+    }
+  ]
+}

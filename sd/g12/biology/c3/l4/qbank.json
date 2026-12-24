@@ -6,7 +6,7 @@
     "chapter": "c3",
     "lesson": "l4"
   },
-  "lessonHash": "bdffd18595cf8beb",
+  "lessonHash": "906e3f726a942c25",
   "questions": [
     {
       "id": "g12-bio-u03-l04-q001",
@@ -24,17 +24,6 @@
       "quote": "هو تلقيح فرد هجين مع أحد آبائه",
       "difficulty": "easy",
       "level": "remember"
-    },
-    {
-      "id": "sd-g12-biology-c3-l4-n01",
-      "type": "true_false",
-      "question": "كل تلقيح رجعي هو تلقيح اختباري.",
-      "answer": false,
-      "explanation": "التلقيح الاختباري نوع من الرجعي، لكن ليس كل رجعي اختبارياً.",
-      "page": 159,
-      "quote": "ليس كل تلقيح رجعي هو تلقيح اختباري",
-      "difficulty": "easy",
-      "level": "understand"
     },
     {
       "id": "g12-bio-u03-l04-q009",
@@ -102,6 +91,34 @@
       "quote": "ليس كل تلقيح رجعي هو تلقيح اختباري",
       "difficulty": "hard",
       "level": "analyze"
+    },
+    {
+      "id": "sd-g12-biology-c3-l4-n04",
+      "type": "mcq",
+      "question": "في الضأن الشعر الأبيض (W) سائد على الأسود (w). ما احتمال أن ينجب ذكر Ww وأنثى ww حملاً أبيض؟",
+      "options": [
+        "50%",
+        "100%",
+        "25%",
+        "75%"
+      ],
+      "answer": "50%",
+      "explanation": "الذكر يعطي W أو w بالتساوي والأنثى تعطي w فقط، فنصف النسل Ww أبيض.",
+      "page": 159,
+      "quote": "في الضأن لون الشعر الأبيض (W) سائد على لون الشعر الأسود (w)",
+      "difficulty": "medium",
+      "level": "apply"
+    },
+    {
+      "id": "sd-g12-biology-c3-l4-n05",
+      "type": "short_answer",
+      "question": "في الفئران الشعر الأسود (B) سائد على الأبيض (b). كيف تحدد بالرموز هل فأر أسود متماثل اللواقح أم لا؟",
+      "answer": "نلقحه مع فأر أبيض bb؛ فإن كان النسل كله أسود Bb فهو BB، وإن ظهر أبيض bb فهو Bb.",
+      "explanation": "الفرد المتنحي لا يعطي إلا b فيظهر ما يحمله الفأر المختبر.",
+      "page": 159,
+      "quote": "في الفئران لون الشعر الأسود (B) سائد على لون الشعر الأبيض (b)",
+      "difficulty": "medium",
+      "level": "apply"
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c8",
+    "lesson": "l2"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c8-l2-quiz",
+      "title": "اختبار قصير: تحديد الجنس اعتماداً على نوع الصبغيات",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c8-l2-n09",
+        "sd-g12-biology-c8-l2-n04",
+        "sd-g12-biology-c8-l2-n06",
+        "sd-g12-biology-c8-l2-n05",
+        "sd-g12-biology-c8-l2-n02",
+        "g12-bio-u08-l02-q004",
+        "g12-bio-u08-l02-q003",
+        "g12-bio-u08-l02-q009",
+        "g12-bio-u08-l02-q008",
+        "g12-bio-u08-l02-q001"
+      ]
+    }
+  ]
+}

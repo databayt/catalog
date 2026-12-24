@@ -1,0 +1,28 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c10",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c10-l1-quiz",
+      "title": "اختبار قصير: الصفات الوراثية المتأثرة بالجنس",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c10-l1-n01",
+        "sd-g12-biology-c10-l1-n05",
+        "sd-g12-biology-c10-l1-n03",
+        "sd-g12-biology-c10-l1-n02",
+        "g12-bio-u10-l01-q005",
+        "g12-bio-u10-l01-q004",
+        "g12-bio-u10-l01-q002",
+        "g12-bio-u10-l01-q001",
+        "sd-g12-biology-c10-l1-n04"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c4",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c4-l1-quiz",
+      "title": "اختبار قصير: نظرية الصبغيات",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c4-l1-n09",
+        "sd-g12-biology-c4-l1-n07",
+        "sd-g12-biology-c4-l1-n01",
+        "sd-g12-biology-c4-l1-n02",
+        "sd-g12-biology-c4-l1-n05",
+        "g12-bio-u04-l01-q008",
+        "g12-bio-u04-l01-q003",
+        "g12-bio-u04-l01-q009",
+        "g12-bio-u04-l01-q001",
+        "g12-bio-u04-l01-q002"
+      ]
+    }
+  ]
+}

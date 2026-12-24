@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c3",
+    "lesson": "l2"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c3-l2-quiz",
+      "title": "اختبار قصير: قانون مندل الثاني",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c3-l2-n08",
+        "sd-g12-biology-c3-l2-n02",
+        "sd-g12-biology-c3-l2-n10",
+        "sd-g12-biology-c3-l2-n06",
+        "sd-g12-biology-c3-l2-n05",
+        "g12-bio-u03-l02-q006",
+        "g12-bio-u03-l02-q004",
+        "g12-bio-u03-l02-q003",
+        "g12-bio-u03-l02-q001",
+        "g12-bio-u03-l02-q002"
+      ]
+    }
+  ]
+}

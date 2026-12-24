@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c7",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c7-l1-quiz",
+      "title": "اختبار قصير: الجينات المتعددة",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c7-l1-n06",
+        "sd-g12-biology-c7-l1-n01",
+        "sd-g12-biology-c7-l1-n02",
+        "sd-g12-biology-c7-l1-n03",
+        "g12-bio-u07-l01-q002",
+        "g12-bio-u07-l01-q006",
+        "g12-bio-u07-l01-q007",
+        "g12-bio-u07-l01-q009",
+        "g12-bio-u07-l01-q004",
+        "g12-bio-u07-l01-q001"
+      ]
+    }
+  ]
+}
