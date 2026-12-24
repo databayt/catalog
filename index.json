@@ -5,7 +5,7 @@
   "subjects": 472,
   "chapters": 1630,
   "lessons": 6139,
-  "questions": 12433
+  "questions": 12455
  },
  "curricula": [
   {
@@ -10280,8 +10280,8 @@
        "publisher": "sd-ncerd",
        "chapters": 22,
        "lessons": 51,
-       "questions": 620,
-       "exams": 54,
+       "questions": 642,
+       "exams": 68,
        "assets": {
         "textbook": true,
         "markdown": true,

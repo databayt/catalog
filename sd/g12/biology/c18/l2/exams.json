@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c18",
+    "lesson": "l2"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c18-l2-quiz",
+      "title": "اختبار قصير: دورة الماء",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "g12-bio-u18-l02-q004",
+        "g12-bio-u18-l02-q003",
+        "sd-g12-biology-c18-l2-n01",
+        "g12-bio-u18-l02-q002",
+        "g12-bio-u18-l02-q008",
+        "g12-bio-u18-l02-q009",
+        "g12-bio-u18-l02-q006"
+      ]
+    }
+  ]
+}

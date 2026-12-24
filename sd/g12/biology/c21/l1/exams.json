@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c21",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c21-l1-quiz",
+      "title": "اختبار قصير: الموارد النباتية الطبيعية",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c21-l1-n14",
+        "sd-g12-biology-c21-l1-n07",
+        "g12-bio-u21-l01-q010",
+        "sd-g12-biology-c21-l1-n06",
+        "g12-bio-u21-l01-q007",
+        "g12-bio-u21-l01-q004",
+        "g12-bio-u21-l01-q005",
+        "sd-g12-biology-c21-l1-n02",
+        "g12-bio-u21-l01-q003",
+        "g12-bio-u21-l01-q011"
+      ]
+    }
+  ]
+}

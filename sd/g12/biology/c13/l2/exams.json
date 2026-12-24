@@ -1,0 +1,28 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c13",
+    "lesson": "l2"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c13-l2-quiz",
+      "title": "اختبار قصير: الطفرات الجينية",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c13-l2-n05",
+        "sd-g12-biology-c13-l2-n04",
+        "sd-g12-biology-c13-l2-n08",
+        "sd-g12-biology-c13-l2-n06",
+        "g12-bio-u13-l02-q001",
+        "g12-bio-u13-l02-q004",
+        "sd-g12-biology-c13-l2-n02",
+        "g12-bio-u13-l02-q003",
+        "sd-g12-biology-c13-l2-n01"
+      ]
+    }
+  ]
+}

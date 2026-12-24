@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c17",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c17-l1-quiz",
+      "title": "اختبار قصير: الاستشارة الوراثية",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c17-l1-n03",
+        "sd-g12-biology-c17-l1-n01",
+        "g12-bio-u17-l01-q004",
+        "g12-bio-u17-l01-q008",
+        "g12-bio-u17-l01-q006",
+        "g12-bio-u17-l01-q009",
+        "g12-bio-u17-l01-q003"
+      ]
+    }
+  ]
+}

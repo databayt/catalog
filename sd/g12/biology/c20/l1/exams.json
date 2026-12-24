@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c20",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c20-l1-quiz",
+      "title": "اختبار قصير: طاقة الشمس واستغلالها في السودان",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c20-l1-n02",
+        "sd-g12-biology-c20-l1-n03",
+        "g12-bio-u20-l01-q002",
+        "g12-bio-u20-l01-q007",
+        "g12-bio-u20-l01-q008",
+        "g12-bio-u20-l01-q005",
+        "sd-g12-biology-c20-l1-n01",
+        "g12-bio-u20-l01-q004",
+        "g12-bio-u20-l01-q001",
+        "g12-bio-u20-l01-q006"
+      ]
+    }
+  ]
+}

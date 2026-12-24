@@ -1,0 +1,27 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c16",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c16-l1-quiz",
+      "title": "اختبار قصير: الهندسة الوراثية",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "g12-bio-u16-l01-q005",
+        "g12-bio-u16-l01-q006",
+        "g12-bio-u16-l01-q008",
+        "sd-g12-biology-c16-l1-n02",
+        "sd-g12-biology-c16-l1-n03",
+        "g12-bio-u16-l01-q002",
+        "g12-bio-u16-l01-q003",
+        "g12-bio-u16-l01-q001"
+      ]
+    }
+  ]
+}

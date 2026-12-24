@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c13",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c13-l1-quiz",
+      "title": "اختبار قصير: الطفرات الصبغية",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c13-l1-n04",
+        "sd-g12-biology-c13-l1-n05",
+        "sd-g12-biology-c13-l1-n07",
+        "sd-g12-biology-c13-l1-n02",
+        "g12-bio-u13-l01-q010",
+        "g12-bio-u13-l01-q005",
+        "g12-bio-u13-l01-q009",
+        "g12-bio-u13-l01-q002",
+        "g12-bio-u13-l01-q001",
+        "sd-g12-biology-c13-l1-n03"
+      ]
+    }
+  ]
+}

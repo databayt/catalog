@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c12",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c12-l1-quiz",
+      "title": "اختبار قصير: الارتباط",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c12-l1-n03",
+        "sd-g12-biology-c12-l1-n04",
+        "g12-bio-u12-l01-q006",
+        "g12-bio-u12-l01-q008",
+        "g12-bio-u12-l01-q003",
+        "g12-bio-u12-l01-q002",
+        "g12-bio-u12-l01-q001"
+      ]
+    }
+  ]
+}

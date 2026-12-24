@@ -1,0 +1,25 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c11",
+    "lesson": "l1"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c11-l1-quiz",
+      "title": "اختبار قصير: الصفات الوراثية المقصورة على الجنس",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c11-l1-n01",
+        "g12-bio-u11-l01-q008",
+        "g12-bio-u11-l01-q006",
+        "g12-bio-u11-l01-q009",
+        "g12-bio-u11-l01-q001",
+        "g12-bio-u11-l01-q005"
+      ]
+    }
+  ]
+}

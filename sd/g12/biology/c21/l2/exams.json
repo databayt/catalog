@@ -1,0 +1,29 @@
+{
+  "scope": {
+    "curriculum": "sd",
+    "grade": "g12",
+    "subject": "biology",
+    "chapter": "c21",
+    "lesson": "l2"
+  },
+  "exams": [
+    {
+      "id": "sd-g12-biology-c21-l2-quiz",
+      "title": "اختبار قصير: الموارد الحيوانية البرية وبصفة خاصة في السودان",
+      "type": "quiz",
+      "durationMinutes": 15,
+      "questionIds": [
+        "sd-g12-biology-c21-l2-n01",
+        "sd-g12-biology-c21-l2-n04",
+        "sd-g12-biology-c21-l2-n03",
+        "g12-bio-u21-l02-q005",
+        "g12-bio-u21-l02-q004",
+        "g12-bio-u21-l02-q007",
+        "g12-bio-u21-l02-q008",
+        "g12-bio-u21-l02-q006",
+        "g12-bio-u21-l02-q010",
+        "g12-bio-u21-l02-q001"
+      ]
+    }
+  ]
+}
