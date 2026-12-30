@@ -10568,12 +10568,12 @@
         "thumbnail": true,
         "banner": true,
         "pages": 276,
-        "pagesMd": 0
+        "pagesMd": 276
        },
        "gates": {
         "book": true,
         "structure": true,
-        "twin": false,
+        "twin": true,
         "assessment": false
        }
       },
